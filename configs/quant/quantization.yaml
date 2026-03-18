@@ -1,0 +1,42 @@
+# Quantization configurations
+
+# Dynamic quantization (post-training)
+dynamic_quantization:
+  enabled: true
+  dtype: "qint8"
+  observers:
+    - "MinMaxObserver"
+    - "MovingAverageMinMaxObserver"
+  calibration_samples: 1000
+
+# Static quantization (post-training with calibration)
+static_quantization:
+  enabled: true
+  dtype: "qint8"
+  calibration_dataset_size: 1000
+  calibration_method: "min_max"
+  per_channel: false
+
+# Quantization-aware training
+qat_quantization:
+  enabled: false
+  dtype: "qint8"
+  fake_quantize: true
+  observer_type: "MinMaxObserver"
+  training_epochs: 10
+
+# INT8 quantization for TensorFlow Lite
+tflite_int8:
+  enabled: true
+  representative_dataset_size: 1000
+  supported_ops:
+    - "CONV_2D"
+    - "DEPTHWISE_CONV_2D"
+    - "FULLY_CONNECTED"
+  calibration_method: "min_max"
+
+# Mixed precision training
+mixed_precision:
+  enabled: false
+  loss_scale: "dynamic"
+  dtype_policy: "mixed_float16"

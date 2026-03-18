@@ -1,0 +1,91 @@
+# Communication configurations
+
+# MQTT Configuration
+mqtt:
+  broker:
+    host: "localhost"
+    port: 1883
+    keepalive: 60
+    username: null
+    password: null
+    ssl: false
+    ssl_ca_cert: null
+    ssl_certfile: null
+    ssl_keyfile: null
+  
+  topics:
+    demand_data: "supply_chain/demand/+/+"
+    predictions: "supply_chain/predictions/+/+"
+    alerts: "supply_chain/alerts/+/+"
+    system_status: "supply_chain/system/status"
+  
+  qos:
+    demand_data: 1
+    predictions: 1
+    alerts: 2
+    system_status: 0
+  
+  client:
+    client_id: "supply_chain_client"
+    clean_session: true
+    will_topic: "supply_chain/system/status"
+    will_payload: "offline"
+    will_qos: 1
+    will_retain: false
+
+# Kafka Configuration (optional)
+kafka:
+  enabled: false
+  bootstrap_servers: ["localhost:9092"]
+  topics:
+    demand_stream: "demand_stream"
+    prediction_stream: "prediction_stream"
+  consumer:
+    group_id: "supply_chain_group"
+    auto_offset_reset: "latest"
+    enable_auto_commit: true
+  producer:
+    acks: "all"
+    retries: 3
+    batch_size: 16384
+
+# WebSocket Configuration
+websocket:
+  enabled: true
+  host: "localhost"
+  port: 8765
+  path: "/ws"
+  ping_interval: 30
+  ping_timeout: 10
+  max_size: 1048576  # 1MB
+
+# OPC-UA Configuration (for industrial systems)
+opcua:
+  enabled: false
+  endpoint: "opc.tcp://localhost:4840"
+  namespace: "supply_chain"
+  nodes:
+    demand_node: "ns=2;s=DemandData"
+    prediction_node: "ns=2;s=PredictionData"
+    status_node: "ns=2;s=SystemStatus"
+
+# Serial Communication (for sensor interfaces)
+serial:
+  enabled: false
+  port: "/dev/ttyUSB0"
+  baudrate: 9600
+  bytesize: 8
+  parity: "N"
+  stopbits: 1
+  timeout: 1
+  xonxoff: false
+  rtscts: false
+  dsrdtr: false
+
+# Network Configuration
+network:
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 1
+  max_connections: 100
+  buffer_size: 4096

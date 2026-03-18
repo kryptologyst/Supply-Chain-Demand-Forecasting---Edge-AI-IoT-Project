@@ -1,0 +1,79 @@
+# Device configurations for edge deployment
+
+# Raspberry Pi 4B
+raspberry_pi_4b:
+  cpu: "ARM Cortex-A72 quad-core 1.5GHz"
+  memory: "4GB LPDDR4"
+  storage: "32GB microSD"
+  os: "Raspberry Pi OS"
+  python_version: "3.10"
+  frameworks:
+    - "tflite"
+    - "onnxruntime"
+  constraints:
+    max_model_size_mb: 50
+    max_memory_mb: 100
+    max_inference_time_ms: 100
+
+# NVIDIA Jetson Nano
+jetson_nano:
+  cpu: "ARM Cortex-A57 quad-core 1.43GHz"
+  gpu: "NVIDIA Maxwell 128-core"
+  memory: "4GB LPDDR4"
+  storage: "16GB eMMC"
+  os: "Ubuntu 20.04 LTS"
+  python_version: "3.8"
+  frameworks:
+    - "tensorrt"
+    - "tflite"
+    - "onnxruntime"
+  constraints:
+    max_model_size_mb: 100
+    max_memory_mb: 200
+    max_inference_time_ms: 50
+
+# Intel NUC (Edge Computing)
+intel_nuc:
+  cpu: "Intel Core i5-8259U quad-core 2.3GHz"
+  memory: "8GB DDR4"
+  storage: "256GB SSD"
+  os: "Ubuntu 22.04 LTS"
+  python_version: "3.10"
+  frameworks:
+    - "openvino"
+    - "onnxruntime"
+    - "tensorrt"
+  constraints:
+    max_model_size_mb: 200
+    max_memory_mb: 500
+    max_inference_time_ms: 20
+
+# Android Mobile Device
+android_mobile:
+  cpu: "ARM Cortex-A78 octa-core"
+  gpu: "Mali-G78"
+  memory: "6GB LPDDR5"
+  storage: "128GB UFS 3.1"
+  os: "Android 12"
+  python_version: "3.9"
+  frameworks:
+    - "tflite"
+    - "coreml"
+  constraints:
+    max_model_size_mb: 30
+    max_memory_mb: 50
+    max_inference_time_ms: 200
+
+# MCU (Microcontroller)
+mcu_stm32:
+  cpu: "ARM Cortex-M4 168MHz"
+  memory: "1MB Flash, 192KB RAM"
+  storage: "External SD card"
+  os: "FreeRTOS"
+  python_version: "MicroPython"
+  frameworks:
+    - "tflite_micro"
+  constraints:
+    max_model_size_mb: 1
+    max_memory_mb: 0.2
+    max_inference_time_ms: 1000
